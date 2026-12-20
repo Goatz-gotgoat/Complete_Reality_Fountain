@@ -1,0 +1,934 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Reality fountain</title>
+<meta name="claude:search" content="A rotating 3D figure of the Reality Fountain: a gold vortex of being rising through a glowing core and opening into a fountain, a silver vortex of knowing draining into a bright crossing called the Chiasm, an outer counter-rotating blue spiral, and an egg-shaped lattice of drifting particles. A continuous stream of particles rises through the spirals and pours over the crown like a fountain. Drag to turn it, scroll or pinch to zoom, change the speed, and open the details for what each part means. Glowing particles on a dark field, like a vortex or torus visualization.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#04060d;--panel:rgba(9,13,26,.82);--fg:#e8ecf7;--dim:#8f98b3;--rule:rgba(200,212,255,.13);--accent:#9fe3ff;
+  --serif:'Instrument Serif','Times New Roman',serif;--sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 55% 40%,#0b1020 0%,var(--bg) 70%),var(--bg);color:var(--fg);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#card{position:fixed;z-index:2;top:calc(16px + env(safe-area-inset-top,0px));left:calc(16px + env(safe-area-inset-left,0px));width:300px;max-height:calc(100% - 140px);overflow-y:auto;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;padding-right:36px;font:400 30px/1.05 var(--serif)}
+h2{margin:0;padding-right:36px;font:400 26px/1.1 var(--serif)}
+h3{margin:6px 0 0;font:500 13.5px/1.4 var(--sans);color:var(--fg)}
+p{margin:0;color:var(--dim);font-size:13.5px;line-height:1.55}
+p strong{color:var(--fg);font-weight:500}
+.legend{display:grid;gap:6px;font-size:13px;color:var(--dim)}
+.legend div{display:flex;align-items:center;gap:10px}
+.legend b{color:var(--fg);font-weight:500}
+.sw{width:16px;height:3px;border-radius:2px;flex-shrink:0}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin:0 3px}
+button{font:inherit;font-size:13px;color:var(--fg);background:transparent;border:1px solid var(--rule);border-radius:6px;padding:7px 12px;cursor:pointer;min-height:36px}
+button:hover{border-color:rgba(159,227,255,.45)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--accent);background:rgba(159,227,255,.09)}
+.x{position:absolute;top:8px;right:8px;width:34px;height:34px;min-height:0;padding:0;border:0;font-size:22px;line-height:1;color:var(--dim)}
+.x:hover{color:var(--fg)}
+.eq{font:italic 17px var(--serif);color:#ffd77a}
+#bar{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;padding:8px 10px;width:max-content;max-width:calc(100% - 24px);background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--rule);border-radius:10px;font-size:13px;color:var(--dim)}
+#bar label{display:flex;align-items:center;gap:8px}
+#bar input{width:110px;accent-color:var(--accent)}
+#nav{position:fixed;z-index:3;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(2,38px);gap:6px;opacity:.7}
+#nav:hover,#nav:focus-within{opacity:1}
+#nav button{width:38px;height:38px;min-height:0;padding:0;font-size:16px;line-height:1;touch-action:none;background:var(--panel)}
+#lic{position:fixed;z-index:1;right:calc(16px + env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));margin:0;font-size:11px;color:var(--dim);opacity:.8}
+#lic a,.box a{color:var(--dim)}
+#dlg{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,4,10,.6)}
+#dlg .box{position:relative;width:min(560px,100%);max-height:85%;overflow-y:auto;background:rgba(9,13,26,.96);border:1px solid var(--rule);border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.fine{font-size:12px;opacity:.85;margin-top:6px}
+@media (max-width:720px){
+  #card{top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;width:auto;max-height:42%;padding:12px 14px;gap:8px}
+  h1{font-size:24px}
+  .legend{grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12px}
+  #bar{bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:6px 8px;padding:6px 8px}
+  #bar input{width:80px}
+  #nav{bottom:calc(118px + env(safe-area-inset-bottom,0px));right:8px}
+  #lic{display:none}
+}
+</style>
+
+<div id="stage"></div>
+<section id="card" aria-label="About the figure">
+  <button class="x" id="cardX" type="button" aria-label="Close">×</button>
+  <h1>Reality fountain</h1>
+  <p>One circulation seen from meta-consciousness: knowing drains in silver into the Chiasm, and being returns in gold through the core and opens above as Reality.</p>
+  <div class="legend">
+    <div><span class="sw" style="background:#ffbf3c"></span><span><b>Being</b>, rising in gold</span></div>
+    <div><span class="sw" style="background:#d2d9e6"></span><span><b>Knowing</b>, draining in silver</span></div>
+    <div><span class="sw" style="background:#5fd4ff"></span><span><b>The seen face</b>, in blue</span></div>
+    <div><span class="dot" style="background:#fff3d6;box-shadow:0 0 8px #ffd77a"></span><span><b>Meta-consciousness</b>, the core</span></div>
+    <div><span class="dot" style="background:#fff;box-shadow:0 0 10px #fff"></span><span><b>The Chiasm</b>, where knowing ends</span></div>
+    <div><span class="sw" style="background:#ffe2a6;opacity:.6"></span><span><b>Figure-eights</b> from the core</span></div>
+    <div><span class="sw" style="background:linear-gradient(90deg,#ffb347,#5fd4ff)"></span><span><b>The unconscious</b>, the outer torus</span></div>
+    <div><span class="sw" style="background:linear-gradient(90deg,#ffbf3c,#b69cff,#ff7aa8)"></span><span><b>The fountain</b>, overflowing at the crown</span></div>
+  </div>
+</section>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" hidden>
+  <div class="box">
+    <button class="x" id="dlgX" type="button" aria-label="Close">×</button>
+    <h2 id="dlgT">The fountain of Reality</h2>
+    <p>The figure shows a single point of view as one circulation. It is seen from meta-consciousness, at the core, where the whole flow is present at once rather than one stage after another.</p>
+    <h3>Knowing drains</h3>
+    <p>The silver vortex is knowing. It narrows and speeds up as it falls, until it reaches the Chiasm, the brightest crossing, where knowing ends. Light leaves the Chiasm along the axis, reddening as it goes.</p>
+    <h3>Being returns</h3>
+    <p>The gold vortex is being. It rises from the Chiasm, wraps the core and opens above as the fountain of Reality. At the crown it overflows and pours back down into the world. The blue spiral is the seen face, turning the other way: the world as it is met from outside.</p>
+    <h3>The core</h3>
+    <p>Meta-consciousness produces neither flow. It is where one turns into the other, so the drain does not swallow the world and the fountain does not scatter it.</p>
+    <h3>The unconscious</h3>
+    <p>The outer torus holds the whole without knowing its parts. Each spiral runs out into weaves that cross it and return. It breathes by the residue <span class="eq">ε(Ω)</span>, which never repeats: the form returns, but the motion is always new.</p>
+    <h3>Figure-eights</h3>
+    <p>Figure-eights tumble from the core out to the torus. Their paths cross at the core and never retrace themselves exactly.</p>
+    <p class="fine">A heuristic figure: its shapes illustrate Recursive Process Monism and are not derived from it. Drag to rotate, scroll or pinch to zoom, double-click to reset.</p>
+    <p class="fine">&copy; 2026 George Wanjau · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a></p>
+  </div>
+</div>
+<div id="nav" role="group" aria-label="View controls">
+  <button type="button" data-a="zin" aria-label="Zoom in">+</button>
+  <button type="button" data-a="zout" aria-label="Zoom out">−</button>
+  <button type="button" data-a="left" aria-label="Rotate left">↺</button>
+  <button type="button" data-a="right" aria-label="Rotate right">↻</button>
+  <button type="button" data-a="up" aria-label="Tilt to look from above">▲</button>
+  <button type="button" data-a="down" aria-label="Tilt to look from below">▼</button>
+</div>
+<div id="bar" role="toolbar" aria-label="Playback and view">
+  <button id="pause" type="button">Pause</button>
+  <label for="speed">Speed <input id="speed" type="range" min="-2" max="2" step="0.1" value="0"></label>
+  <button id="reset" type="button">Reset view</button>
+  <button id="legendBtn" type="button" aria-pressed="true">Legend</button>
+  <button id="details" type="button">Details</button>
+</div>
+<p id="lic">&copy; 2026 George Wanjau · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a></p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const PI = Math.PI, TAU = 2 * PI, PHI = (1 + Math.sqrt(5)) / 2;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = document.getElementById('stage');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setClearColor(0x060912, 1);
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, 1, 10000);
+const cam = { radius: 1700, theta: 0.6, phi: 1.42 };
+const LOOK = new THREE.Vector3(0, 20, 0);
+function updateCamera() {
+  const sp = Math.sin(cam.phi);
+  camera.position.set(cam.radius * sp * Math.cos(cam.theta), LOOK.y + cam.radius * Math.cos(cam.phi), cam.radius * sp * Math.sin(cam.theta));
+  camera.lookAt(LOOK);
+}
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  if (w / h < 0.8) cam.radius = Math.max(cam.radius, 2100);
+  if (w > 720) camera.clearViewOffset(); else camera.setViewOffset(w, h, 0, -Math.round(h * 0.08), w, h);
+  updateCamera();
+}
+window.addEventListener('resize', resize); resize();
+
+function glowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+const tex = glowTexture();
+const ptsMat = (o) => new THREE.PointsMaterial(Object.assign({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }, o));
+const lineMat = (o) => new THREE.LineBasicMaterial(Object.assign({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }, o));
+const V = (r, a, y) => new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a));
+const sstep = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+
+// Geometry of the axis
+const YC = -310;     // the Chiasm
+const RY = 330;      // the rim of the fountain (Reality)
+const MR = 62;       // radius of the wrap round the core
+const CORE = 40;
+
+const flows = [];    // per-frame updates, each gets k = time step
+let burstFountain = null;   // set by the fountain stream; fired as the opening pan comes round
+
+// moving dots along a sampled path
+function pathDots(group, pts, n, opts) {
+  const N = pts.length, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  const t = new Float32Array(n), v = new Float32Array(n);
+  for (let i = 0; i < n; i++) { t[i] = Math.random(); v[i] = opts.v0 + Math.random() * opts.vr; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const p1 = new THREE.Points(g, ptsMat({ size: opts.size, vertexColors: true }));
+  p1.frustumCulled = false; group.add(p1);
+  if (opts.aura) { const p2 = new THREE.Points(g, ptsMat({ size: opts.aura, vertexColors: true, opacity: 0.35 })); p2.frustumCulled = false; group.add(p2); }
+  flows.push(k => {
+    for (let i = 0; i < n; i++) {
+      const j0 = Math.min(N - 2, Math.floor(t[i] * (N - 1)));
+      t[i] += v[i] * opts.speed(j0 / (N - 1)) * k;
+      if (t[i] >= 1) t[i] -= 1;
+      const x = t[i] * (N - 1), j = Math.min(N - 2, Math.floor(x)), f = x - j, a = pts[j], b = pts[j + 1];
+      pos[i * 3] = a.x + (b.x - a.x) * f; pos[i * 3 + 1] = a.y + (b.y - a.y) * f; pos[i * 3 + 2] = a.z + (b.z - a.z) * f;
+      const c = opts.color(t[i]);
+      col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+    }
+    g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true;
+  });
+}
+
+// ---------- the torus of the unconscious: shared geometry and the residue ε(Ω) ----------
+const YM = 30, R0 = 135, RM = 250, RYS = 500;
+const U_BOT = -(PI - Math.acos(R0 / RM));                    // where a weave crosses the axis below the Chiasm
+const torusP = (u, th) => { const rho = (R0 + RM * Math.cos(u)) * (1 + 0.07 * Math.sin(u)); return new THREE.Vector3(rho * Math.cos(th), YM + RYS * Math.sin(u), rho * Math.sin(th)); };
+const epsK = u => Math.cos(u) * (1 + 0.07 * Math.sin(u));
+const w1 = 0.7, w2 = 0.7 / PHI, w3 = 0.7 * Math.SQRT2;      // incommensurate: the form returns, the motion never does
+const eps = (th, u, t) => 10 * Math.sin(3 * th + 2 * u + w1 * t) + 6 * Math.sin(5 * th - 3 * u + w2 * t + 1.3) + 4 * Math.sin(2 * th + 5 * u - w3 * t + 2.1);
+const cIn = -R0 / RM;
+const inner = u => 0.22 + 0.78 * sstep(cIn - 0.1, cIn + 0.35, Math.cos(u));   // the sheet returning through the middle is faint
+let epsTime = 0;
+flows.push(k => { epsTime += 0.016 * k; });
+
+// resample a path to even spacing, carrying its attributes
+const STEP = 4;
+function resample(src) {
+  const cum = [0];
+  for (let i = 1; i < src.length; i++) cum.push(cum[i - 1] + src[i].p.distanceTo(src[i - 1].p));
+  const L = cum[cum.length - 1], n = Math.max(2, Math.round(L / STEP) + 1), out = [];
+  let j = 0;
+  for (let i = 0; i < n; i++) {
+    const s = i / (n - 1) * L;
+    while (j < src.length - 2 && cum[j + 1] < s) j++;
+    const seg = (cum[j + 1] - cum[j]) || 1e-9, f = Math.min(1, Math.max(0, (s - cum[j]) / seg)), a = src[j], b = src[j + 1];
+    out.push({ p: a.p.clone().lerp(b.p, f), u: a.u + (b.u - a.u) * f, th: a.th + (b.th - a.th) * f, b: a.b + (b.b - a.b) * f, sp: a.sp + (b.sp - a.sp) * f });
+  }
+  return out;
+}
+// Gaussian smoothing that widens towards a junction, so a spiral bends into its weave without a seam
+function smoothAt(P, J, SW) {
+  const src = P.map(q => q.p.clone());
+  for (let i = Math.max(0, J - SW); i < Math.min(P.length, J + SW); i++) {
+    const sg = 1 + (SW / 3) * Math.exp(-(((i - J) / (SW / 2.2)) ** 2)), R = Math.ceil(3 * sg);
+    let x = 0, y = 0, z = 0, ws = 0;
+    for (let k = Math.max(0, i - R); k <= Math.min(P.length - 1, i + R); k++) {
+      const w = Math.exp(-0.5 * (((k - i) / sg) ** 2));
+      x += src[k].x * w; y += src[k].y * w; z += src[k].z * w; ws += w;
+    }
+    P[i].p.set(x / ws, y / ws, z / ws);
+  }
+}
+const SW = 40;
+const loops = [];
+// one loop: a spiral arm, then its weave over the torus, then (for gold) back up the axis into the Chiasm
+function makeLoop(group, strand, whipSrc, torusSrc, tailSrc, colorAt) {
+  const Wp = resample(whipSrc).slice(1), T = resample(torusSrc), Tl = tailSrc ? resample(tailSrc) : [];
+  const P = strand.map(q => Object.assign({}, q, { p: q.p.clone() })).concat(Wp, T, Tl);
+  const F = strand.length - 1, J1 = strand.length + Wp.length, J2 = tailSrc ? J1 + T.length : -1, n = P.length;
+  smoothAt(P, J1, SW); if (tailSrc) smoothAt(P, J2, SW);
+  const base = new Float32Array(n * 3), pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  const U = new Float32Array(n), TH = new Float32Array(n), Wt = new Float32Array(n), SP = new Float32Array(n);
+  P.forEach((q, i) => {
+    base[i * 3] = q.p.x; base[i * 3 + 1] = q.p.y; base[i * 3 + 2] = q.p.z;
+    U[i] = q.u; TH[i] = q.th; SP[i] = q.sp;
+    if (i >= J1 && (J2 < 0 || i < J2)) Wt[i] = sstep(J1 + SW, J1 + SW + 50, i) * (J2 > 0 ? 1 - sstep(J2 - SW - 50, J2 - SW, i) : 1);
+    const c = colorAt(i, J1, J2, n, q);
+    col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+  });
+  pos.set(base);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setDrawRange(F, n - F);
+  const line = new THREE.Line(g, lineMat({ vertexColors: true, opacity: 1 })); line.frustumCulled = false; group.add(line);
+  const L = { pos, base, U, TH, Wt, SP, col, n, J1, g };
+  loops.push(L);
+  return L;
+}
+// the weaves breathe with ε(Ω); the seams stay fixed
+flows.push(() => {
+  for (const L of loops) {
+    for (let i = L.J1; i < L.n; i++) {
+      const w = L.Wt[i]; if (!w) continue;
+      const d = w * eps(L.TH[i], L.U[i], epsTime) * epsK(L.U[i]);
+      L.pos[i * 3] = L.base[i * 3] + d * Math.cos(L.TH[i]); L.pos[i * 3 + 2] = L.base[i * 3 + 2] + d * Math.sin(L.TH[i]);
+    }
+    L.g.attributes.position.needsUpdate = true;
+  }
+});
+function strandLine(group, P, J, color, auraSize, auraOp, mix) {
+  const pts = P.slice(0, J), cols = new Float32Array(pts.length * 3);
+  pts.forEach((q, i) => { const c = mix ? color.clone().lerp(mix, q.u) : color; cols[i * 3] = c.r * q.b; cols[i * 3 + 1] = c.g * q.b; cols[i * 3 + 2] = c.b * q.b; });
+  const g = new THREE.BufferGeometry().setFromPoints(pts.map(q => q.p));
+  g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+  group.add(new THREE.Line(g, lineMat({ vertexColors: true, opacity: 1 })));
+  const ap = [], ac = [];
+  pts.forEach((q, i) => { if (i % 2 === 0) { ap.push(q.p); ac.push(cols[i * 3], cols[i * 3 + 1], cols[i * 3 + 2]); } });
+  const ag = new THREE.BufferGeometry().setFromPoints(ap);
+  ag.setAttribute('color', new THREE.Float32BufferAttribute(ac, 3));
+  group.add(new THREE.Points(ag, ptsMat({ size: auraSize, vertexColors: true, opacity: auraOp })));
+}
+// direction dots: each runs the whole loop, spiral and weave
+function loopDots(group, Ls, nPer, size, aura, v0, vr, mul) {
+  const N = Ls.length * nPer, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), x = new Float32Array(N), v = new Float32Array(N);
+  for (let i = 0; i < N; i++) { const L = Ls[Math.floor(i / nPer)]; x[i] = Math.random() * (L.n - 1); v[i] = v0 + Math.random() * vr; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const p1 = new THREE.Points(g, ptsMat({ size, vertexColors: true })); p1.frustumCulled = false; group.add(p1);
+  const p2 = new THREE.Points(g, ptsMat({ size: aura, vertexColors: true, opacity: 0.35 })); p2.frustumCulled = false; group.add(p2);
+  flows.push(k => {
+    for (let i = 0; i < N; i++) {
+      const L = Ls[Math.floor(i / nPer)], m = L.n - 1;
+      x[i] += v[i] * L.SP[Math.min(m, x[i] | 0)] * k;
+      if (x[i] >= m) x[i] -= m;
+      const j = Math.min(m - 1, x[i] | 0), f = x[i] - j, a = j * 3, b = a + 3, P = L.pos, C = L.col;
+      pos[i * 3] = P[a] + (P[b] - P[a]) * f; pos[i * 3 + 1] = P[a + 1] + (P[b + 1] - P[a + 1]) * f; pos[i * 3 + 2] = P[a + 2] + (P[b + 2] - P[a + 2]) * f;
+      col[i * 3] = C[a] * mul; col[i * 3 + 1] = C[a + 1] * mul; col[i * 3 + 2] = C[a + 2] * mul;
+    }
+    g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true;
+  });
+}
+// the randomness of the Meta-Consciousness Field's figure-eights, carried along each weave:
+// random start, speed 0.008–0.016, tube radius 0.4–1.3 × TUBE_R, and a swirl advancing 0.012 a frame
+function weaveTubes(group, Ls, per) {
+  const TUBE_R = 4.5, N = Ls.length * per, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+  const x = new Float32Array(N), ts = new Float32Array(N), vv = new Float32Array(N), tr = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const L = Ls[Math.floor(i / per)];
+    x[i] = L.J1 + Math.random() * (L.n - 1 - L.J1); ts[i] = (0.008 + Math.random() * 0.008) * 35; vv[i] = Math.random() * TAU; tr[i] = 0.4 + Math.random() * 0.9;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const pp = new THREE.Points(g, ptsMat({ size: 2.4, vertexColors: true, opacity: 0.9 })); pp.frustumCulled = false; group.add(pp);
+  flows.push(k => {
+    for (let i = 0; i < N; i++) {
+      const L = Ls[Math.floor(i / per)], m = L.n - 1;
+      x[i] += ts[i] * k; if (x[i] >= m) x[i] = L.J1;
+      vv[i] += 0.012 * k;
+      const j = Math.min(m - 1, x[i] | 0), a = j * 3, th = L.TH[j], d = tr[i] * TUBE_R, c = d * Math.cos(vv[i]);
+      pos[i * 3] = L.pos[a] + c * Math.cos(th); pos[i * 3 + 1] = L.pos[a + 1] + d * Math.sin(vv[i]); pos[i * 3 + 2] = L.pos[a + 2] + c * Math.sin(th);
+      const fi = 2.4 * sstep(L.J1, L.J1 + 60, x[i]);
+      col[i * 3] = L.col[a] * fi; col[i * 3 + 1] = L.col[a + 1] * fi; col[i * 3 + 2] = L.col[a + 2] * fi;
+    }
+    g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true;
+  });
+}
+const FAN = [-1.5, -0.5, 0.5, 1.5].map(j => j * TAU / 12);   // each arm fans into four weaves
+// the whip: past the fork the tails share a start, flare apart in angle, radius and height, lash,
+// and settle onto their own weave; they start overlapped at a quarter brightness so the split has no seam
+function whip(s, SF, j, amp) {
+  const w = sstep(SF, 1, s), sw = Math.sin(PI * w), k = (j - 1.5) / 1.5;
+  return { a: FAN[j] * w + 0.5 * sw * k * Math.sin(PI * w * 1.5 + 0.6), r: 1 + 0.2 * amp * sw * k, y: 24 * amp * sw * k, f: 0.25 + 0.75 * sstep(0, 0.45, w) };
+}
+
+// ---------- the golden vortex: being, from the Chiasm up through the core, over the torus and home ----------
+const GOLD = new THREE.Color(0xffbf3c), ORANGE = new THREE.Color(1.0, 0.6, 0.2);
+const gR = s => 6 + 138 * Math.pow(s * s * (3 - 2 * s), 0.85);
+const gY = s => MR + (515 - MR) * s * (1.6 - 0.6 * s);
+const goldGroup = new THREE.Group(); scene.add(goldGroup);
+const goldLoops = [];
+[0, TAU / 3, 2 * TAU / 3].forEach(a0 => {
+  const src = [];
+  for (let i = 0; i <= 160; i++) {          // jet: up the axis from the Chiasm, slowing against the drain
+    const s = i / 160; src.push({ p: V(2 + 4 * s, a0 + 1.6 * s * s, YC + (-MR - YC) * s), u: 0, th: 0, b: 0.55 + 0.45 * s, sp: 1.5 - 1.0 * s });
+  }
+  const aW = a0 + 1.6;
+  for (let i = 1; i <= 400; i++) {          // wrap: round the core
+    const s = i / 400; src.push({ p: V(MR * Math.sin(PI * s) + 6, aW + 6 * PI * s, -MR * Math.cos(PI * s)), u: 0, th: 0, b: 1, sp: 0.5 + 1.1 * s });
+  }
+  const aF = aW + 6 * PI, SF = 0.72, fa = s => aF + 12 * PI * (1 - Math.pow(1 - s, 2.2));
+  const fb = s => 1 - 0.94 * sstep(0.05, 1, s), fsp = s => Math.max(0.5, 1.6 - 1.2 * s);
+  for (let i = 1; i <= 900; i++) {          // fountain: tight and fast at the core, opening and slowing
+    const s = i / 900 * SF; src.push({ p: V(gR(s), fa(s), gY(s)), u: 0, th: 0, b: fb(s), sp: fsp(s) });
+  }
+  const strand = resample(src), aEnd = fa(1);
+  strandLine(goldGroup, strand, strand.length, GOLD, 14, 0.28);
+  FAN.forEach((dl, j) => {
+    const wsrc = [];
+    for (let i = 0; i <= 500; i++) {        // the whip tails, rising to the crown of the torus
+      const s = SF + (1 - SF) * i / 500, m = whip(s, SF, j, 1.6);
+      wsrc.push({ p: V(gR(s) * m.r, fa(s) + m.a, gY(s) + m.y), u: 0, th: 0, b: fb(s) * m.f, sp: fsp(s) });
+    }
+    const th0 = aEnd + dl + PI / 2, tor = [], tail = [];
+    for (let u = PI / 2; u >= U_BOT - 1e-9; u -= 0.01) tor.push({ p: torusP(u, th0 - u), u, th: th0 - u, b: 0.34, sp: 0.6 });
+    const bot = torusP(U_BOT, th0 - U_BOT);
+    for (let i = 0; i <= 20; i++) { const s = i / 20; tail.push({ p: bot.clone().lerp(V(2, a0, YC), s), u: 0, th: 0, b: 0.34 + 0.3 * s, sp: 0.9 }); }
+    goldLoops.push(makeLoop(goldGroup, strand, wsrc, tor, tail, (i, J1, J2, n, q) => {
+      const c = i < J1 ? GOLD : i < J2 ? GOLD.clone().lerp(ORANGE, sstep(J1, J1 + 70, i)) : ORANGE.clone().lerp(GOLD, sstep(J2, n - 1, i));
+      const b = i < J1 ? q.b : i < J2 ? 0.06 + (0.34 - 0.06) * sstep(J1, J1 + 160, i) : q.b;
+      return [c.r * b, c.g * b, c.b * b];
+    }));
+  });
+});
+loopDots(goldGroup, goldLoops, 80, 7, 20, 0.45, 0.3, 1.6);
+weaveTubes(goldGroup, goldLoops, 150);
+
+// ---------- the outer blue spiral: the seen face of the fountain, counter-rotating, opening into the blue weaves ----------
+const BLUE = new THREE.Color(0x5fd4ff), SILV = new THREE.Color(0xd2d9e6);
+const bR = s => 26 + 210 * Math.pow(s * s * (3 - 2 * s), 0.9);
+const bY = s => MR + 38 + (470 - MR - 38) * s * (1.3 - 0.3 * s);
+const blueGroup = new THREE.Group(); scene.add(blueGroup);
+const blueLoops = [];
+[0, TAU / 3, 2 * TAU / 3].forEach(a0 => {
+  const src = [];
+  const SF = 0.7, ba = s => a0 - 4 * TAU * s, bb = s => 1.2 * (0.35 + 0.65 * sstep(0, 0.25, s)) * (1 - 0.92 * sstep(0.25, 0.95, s)), bsp = s => 1.3 - 0.7 * s;
+  // the meeting point: the blue arm grows out of the head of the silver drain, turning back round the core (u carries the silver share)
+  const rad0 = MR * 1.32, f0 = 0.22 * PI, sr = rad0 * Math.sin(f0), sy = rad0 * Math.cos(f0);
+  for (let i = 0; i < 80; i++) {
+    const t = i / 80, e = t * t * (3 - 2 * t);
+    src.push({ p: V(sr + (bR(0) - sr) * e, a0 + 0.9 * t * (1 - t), sy + (bY(0) - sy) * e), u: 1 - e, th: 0, b: 0.4 + (bb(0) - 0.4) * e, sp: 0.9 });
+  }
+  for (let i = 0; i <= 700; i++) { const s = i / 700 * SF; src.push({ p: V(bR(s), ba(s), bY(s)), u: 0, th: 0, b: bb(s), sp: bsp(s) }); }
+  const strand = resample(src), aEnd = ba(1), uE = 1.19;
+  strandLine(blueGroup, strand, strand.length, BLUE, 11, 0.15, SILV);
+  FAN.forEach((dl, j) => {
+    const wsrc = [];
+    for (let i = 0; i <= 500; i++) {
+      const s = SF + (1 - SF) * i / 500, m = whip(s, SF, 3 - j, 0.6);
+      wsrc.push({ p: V(bR(s) * m.r, ba(s) + m.a * -1, bY(s) + m.y), u: 0, th: 0, b: bb(s) * m.f, sp: bsp(s) });
+    }
+    const th0 = aEnd - FAN[3 - j] - uE, tor = [];
+    for (let u = uE; u >= -3.3; u -= 0.01) tor.push({ p: torusP(u, th0 + u), u, th: th0 + u, b: 1, sp: 0.6 });
+    blueLoops.push(makeLoop(blueGroup, strand, wsrc, tor, null, (i, J1, J2, n, q) => {
+      const b = i < J1 ? q.b : (0.015 + (0.36 - 0.015) * sstep(J1, J1 + 220, i)) * inner(q.u) * (1 - sstep(n - 80, n - 1, i));
+      const C = i < J1 ? BLUE.clone().lerp(SILV, q.u) : BLUE;
+      return [C.r * b, C.g * b, C.b * b];
+    }));
+  });
+});
+loopDots(blueGroup, blueLoops, 55, 4.2, 12, 0.4, 0.3, 1.3);
+weaveTubes(blueGroup, blueLoops, 150);
+
+// faint rings of the torus, breathing with the same residue
+{
+  const rings = [];
+  for (let k = 0; k < 12; k++) {
+    const u = k / 12 * TAU, arr = new Float32Array(129 * 3), g = new THREE.BufferGeometry(), c = k % 2 ? BLUE : ORANGE;
+    g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+    const ln = new THREE.Line(g, lineMat({ color: c, opacity: 0.1 * inner(u) })); ln.frustumCulled = false; scene.add(ln);
+    rings.push({ u, arr, g });
+  }
+  flows.push(() => {
+    for (const Rg of rings) {
+      for (let j = 0; j <= 128; j++) {
+        const th = j / 128 * TAU, p = torusP(Rg.u, th), d = eps(th, Rg.u, epsTime) * epsK(Rg.u);
+        Rg.arr[j * 3] = p.x + d * Math.cos(th); Rg.arr[j * 3 + 1] = p.y; Rg.arr[j * 3 + 2] = p.z + d * Math.sin(th);
+      }
+      Rg.g.attributes.position.needsUpdate = true;
+    }
+  });
+}
+
+// ---------- the silver vortex: knowing, from the core down into the Chiasm ----------
+const cS = new THREE.Color(0xd2d9e6), cX = new THREE.Color(0xffffff);
+const silverGroup = new THREE.Group(); scene.add(silverGroup);
+const TW = 4.2 * PI;
+function knowingPath(ph, k) {
+  const pts = [], rad = MR * 1.32 + 3 * k;
+  const nA = 120, nB = 300;
+  for (let i = 0; i <= nA; i++) {           // once round the core, outside the golden wrap
+    const s = i / nA, f = 0.22 * PI + 0.53 * PI * s;
+    pts.push(V(rad * Math.sin(f), ph + 0.1 * k - 1.2 * PI * s, rad * Math.cos(f)));
+  }
+  const f1 = 0.75 * PI, r0 = rad * Math.sin(f1), y0 = rad * Math.cos(f1), aA = ph + 0.1 * k - 1.2 * PI;
+  for (let i = 1; i <= nB; i++) {           // the drain: narrowing and turning faster and faster into the Chiasm
+    const s = i / nB, fan = 1 - s;
+    pts.push(V(r0 * Math.pow(1 - s, 1.5), aA - 0.1 * k * (1 - fan) - TW * Math.pow(s, 2.2), y0 + (YC - y0) * s));
+  }
+  return pts;
+}
+const silverCol = t => {
+  const c = t < 0.15 ? cS.clone().multiplyScalar(0.4 + 4 * t) : t < 0.85 ? cS.clone() : cS.clone().lerp(cX, (t - 0.85) / 0.15);
+  return c;
+};
+[0, TAU / 3, 2 * TAU / 3].forEach(ph => {   // one silver bundle under each blue arm, joined at the core
+  for (let k = -2; k <= 2; k++) {
+    const pts = knowingPath(ph, k), N = pts.length, cols = new Float32Array(N * 3);
+    pts.forEach((p, i) => { const c = silverCol(i / (N - 1)); cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b; });
+    const g = new THREE.BufferGeometry().setFromPoints(pts);
+    g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+    silverGroup.add(new THREE.Line(g, lineMat({ vertexColors: true, opacity: k === 0 ? 0.9 : 0.5 })));
+    pathDots(silverGroup, pts, 46, {
+      size: 3.2, v0: 0.0016, vr: 0.0018,
+      speed: u => 0.4 + 1.6 * u * u,                      // slow by the core, quickening into the Chiasm
+      color: t => { const c = silverCol(t).multiplyScalar(1.3 * Math.min(1, t * 10)); return [c.r, c.g, c.b]; }
+    });
+  }
+});
+
+// ---------- meta-consciousness: the core ----------
+{
+  const n = 5200, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const t = Math.random() * TAU, ph = Math.acos(Math.random() * 2 - 1), r = CORE * Math.pow(Math.random(), 1.8), sp = Math.sin(ph);
+    pos[i * 3] = r * sp * Math.cos(t); pos[i * 3 + 1] = r * Math.cos(ph); pos[i * 3 + 2] = r * sp * Math.sin(t);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const orb = new THREE.Points(g, ptsMat({ size: 2.8, color: 0xffe9c4, opacity: 0.9 }));
+  scene.add(orb);
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(CORE + 2, 48, 32), new THREE.MeshBasicMaterial({ color: 0xdfe6ff, transparent: true, opacity: 0.07, depthWrite: false }));
+  scene.add(shell);
+  const wire = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.SphereGeometry(CORE + 2, 18, 12)), lineMat({ color: 0xcfd6ff, opacity: 0.16 }));
+  scene.add(wire);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: 0xffd77a, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending }));
+  halo.scale.set(170, 170, 1); scene.add(halo);
+  flows.push(k => { orb.rotation.y += 0.004 * k; wire.rotation.y -= 0.002 * k; });
+}
+
+// the disk round the core: particles on Keplerian orbits, in the pale light of the core (the phase colours are kept for the crown)
+{
+  const n = 3200, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  const r = new Float32Array(n), a = new Float32Array(n), h = new Float32Array(n);
+  const pal = [[1, 0.93, 0.80], [0.96, 0.88, 0.70], [0.86, 0.89, 1.0]];
+  for (let i = 0; i < n; i++) {
+    r[i] = 80 + 170 * Math.pow(Math.random(), 0.8); a[i] = Math.random() * TAU; h[i] = (Math.random() - 0.5) * 6;
+    const c = pal[i % 3], f = 0.55 + 0.45 * Math.random();
+    col[i * 3] = c[0] * f; col[i * 3 + 1] = c[1] * f; col[i * 3 + 2] = c[2] * f;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const disk = new THREE.Points(g, ptsMat({ size: 3.6, vertexColors: true, opacity: 0.72 }));
+  disk.frustumCulled = false; disk.rotation.z = 0.05; scene.add(disk);
+  flows.push(k => {
+    for (let i = 0; i < n; i++) {
+      a[i] += 0.9 * Math.pow(80 / r[i], 1.5) * 0.012 * k;
+      pos[i * 3] = r[i] * Math.cos(a[i]); pos[i * 3 + 1] = h[i]; pos[i * 3 + 2] = r[i] * Math.sin(a[i]);
+    }
+    g.attributes.position.needsUpdate = true;
+  });
+}
+
+// the axis, faint as in the pilot-wave figure
+scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, YC - 40, 0), new THREE.Vector3(0, RY + 60, 0)]), lineMat({ color: 0xc8d4ff, opacity: 0.12 })));
+
+// ---------- the Chiasm: the brightest point, and its light leaving along the axis, reddening ----------
+{
+  const X = new THREE.Vector3(0, YC, 0);
+  const glow = (c, o) => new THREE.SpriteMaterial({ map: tex, color: c, transparent: true, opacity: o, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending });
+  const halo = [[280, 0x7f8cff, 0.2], [140, 0xdfe4ff, 0.45], [60, 0xffffff, 0.95], [26, 0xffffff, 1]].map(([s, c, o]) => {
+    const sp = new THREE.Sprite(glow(c, o)); sp.scale.set(s, s, 1); sp.position.copy(X); scene.add(sp); return { sp, s };
+  });
+  const L = 460, n = 700;
+  const bg = new THREE.BufferGeometry().setFromPoints([X.clone(), X.clone().add(new THREE.Vector3(0, -L, 0))]);
+  bg.setAttribute('color', new THREE.BufferAttribute(new Float32Array([1, 1, 1, 0.3, 0.05, 0.04]), 3));
+  scene.add(new THREE.Line(bg, lineMat({ vertexColors: true, opacity: 0.9 })));
+  const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), u = new Float32Array(n), sp = new Float32Array(n), off = new Float32Array(n * 2);
+  for (let i = 0; i < n; i++) {
+    u[i] = Math.random(); sp[i] = 0.002 + Math.random() * 0.004;
+    const a = Math.random() * TAU, r = Math.sqrt(Math.random()); off[i * 2] = Math.cos(a) * r; off[i * 2 + 1] = Math.sin(a) * r;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const p = new THREE.Points(g, ptsMat({ size: 4, vertexColors: true })); p.frustumCulled = false; scene.add(p);
+  let t = 0;
+  flows.push(k => {
+    t += 0.016 * k;
+    const pulse = 1 + 0.12 * Math.sin(t * 2.2);
+    halo.forEach(h => h.sp.scale.set(h.s * pulse, h.s * pulse, 1));
+    for (let i = 0; i < n; i++) {
+      u[i] = (u[i] + sp[i] * k) % 1;
+      const w = 3 + 34 * u[i], f = Math.pow(1 - u[i], 1.3);
+      pos[i * 3] = off[i * 2] * w; pos[i * 3 + 1] = YC - u[i] * L; pos[i * 3 + 2] = off[i * 2 + 1] * w;
+      // white light reddening as it leaves
+      col[i * 3] = f; col[i * 3 + 1] = f * (1 - 0.6 * u[i]); col[i * 3 + 2] = f * (1 - 0.68 * u[i]);
+    }
+    g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true;
+  });
+}
+
+// ---------- the pilot-wave fountain: a continuous stream from within the spirals, over the crown and down ----------
+// Positions are drawn from |ψ|² of (|2p, m=+1⟩ + |3d, m=+2⟩)/√2 and moved by the de Broglie–Bohm guidance law
+// v = Im(∇ψ/ψ), exactly as in the Hydrogen Pilot-Wave Atom. The two parts drift in phase, so the lopsided ring turns.
+// Rings of particles peel off in waves as a front sweeps outward, glide over the crown and join the weaves going down.
+{
+  const SQPI = Math.sqrt(PI);
+  const BASIS = {
+    '2p+1': { n: 2, l: 1, E: -0.125, C: -1 / (8 * SQPI), P(x, y, z, o) { o[0] = x; o[1] = y; o[2] = 1; o[3] = 0; o[4] = 0; o[5] = 0; o[6] = 1; o[7] = 0; } },
+    '3d+2': { n: 3, l: 2, E: -1 / 18, C: 1 / (162 * SQPI), P(x, y, z, o) { o[0] = x * x - y * y; o[1] = 2 * x * y; o[2] = 2 * x; o[3] = -2 * y; o[4] = 0; o[5] = 2 * y; o[6] = 2 * x; o[7] = 0; } },
+  };
+  const _P = new Float64Array(8);
+  for (const b of Object.values(BASIS)) b.f = function (x, y, z, r, o) { this.P(x, y, z, _P); const e = this.C * Math.exp(-r / this.n); o[0] = _P[0] * e; o[1] = _P[1] * e; };
+  const state = [{ b: BASIS['2p+1'], c: Math.SQRT1_2 }, { b: BASIS['3d+2'], c: Math.SQRT1_2 }];
+  function timeFactors(t, out) {
+    const E0 = state[0].b.E;
+    for (let k = 0; k < state.length; k++) { const ph = -(state[k].b.E - E0) * t; out[2 * k] = state[k].c * Math.cos(ph); out[2 * k + 1] = state[k].c * Math.sin(ph); }
+  }
+  const _o = [0, 0];
+  function psiAt(tf, x, y, z, out) {
+    const r = Math.sqrt(x * x + y * y + z * z) + 1e-12; let re = 0, im = 0;
+    for (let k = 0; k < state.length; k++) { state[k].b.f(x, y, z, r, _o); const ar = tf[2 * k], ai = tf[2 * k + 1]; re += ar * _o[0] - ai * _o[1]; im += ar * _o[1] + ai * _o[0]; }
+    out[0] = re; out[1] = im;
+  }
+  function velocity(tf, x, y, z, v) {
+    const r = Math.sqrt(x * x + y * y + z * z) + 1e-12, ux = x / r, uy = y / r, uz = z / r;
+    let pr = 0, pi = 0, gxr = 0, gyr = 0, gzr = 0, gxi = 0, gyi = 0, gzi = 0;
+    for (let k = 0; k < state.length; k++) {
+      const b = state[k].b; b.P(x, y, z, _P);
+      const e = b.C * Math.exp(-r / b.n), inv = 1 / b.n, fr = _P[0] * e, fi = _P[1] * e;
+      const dxr = (_P[2] - _P[0] * ux * inv) * e, dyr = (_P[3] - _P[0] * uy * inv) * e, dzr = (_P[4] - _P[0] * uz * inv) * e;
+      const dxi = (_P[5] - _P[1] * ux * inv) * e, dyi = (_P[6] - _P[1] * uy * inv) * e, dzi = (_P[7] - _P[1] * uz * inv) * e;
+      const ar = tf[2 * k], ai = tf[2 * k + 1];
+      pr += ar * fr - ai * fi; pi += ar * fi + ai * fr;
+      gxr += ar * dxr - ai * dxi; gxi += ar * dxi + ai * dxr;
+      gyr += ar * dyr - ai * dyi; gyi += ar * dyi + ai * dyr;
+      gzr += ar * dzr - ai * dzi; gzi += ar * dzi + ai * dzr;
+    }
+    const rho = pr * pr + pi * pi;
+    if (rho < 1e-30) { v[0] = v[1] = v[2] = 0; return; }
+    v[0] = (pr * gxi - pi * gxr) / rho; v[1] = (pr * gyi - pi * gyr) / rho; v[2] = (pr * gzi - pi * gzr) / rho;
+    const s = Math.hypot(v[0], v[1], v[2]); if (s > 3) { v[0] *= 3 / s; v[1] *= 3 / s; v[2] *= 3 / s; }
+  }
+  // sampling from |ψ(t)|²: mixture proposal, accept with |ψ|² / (K q); radial parts are Gamma(2l+3, n/2) variates
+  const gammaInt = (k, sc) => { let s = 0; for (let i = 0; i < k; i++) s -= Math.log(1 - Math.random()); return s * sc; };
+  const amax = new Map();
+  function angMax(b) {
+    if (amax.has(b)) return amax.get(b);
+    let m = 0; const o = [0, 0];
+    for (let i = 0; i < 4000; i++) { const u = Math.random() * 2 - 1, a = Math.random() * TAU, s = Math.sqrt(1 - u * u); b.f(s * Math.cos(a), s * Math.sin(a), u, 1, o); m = Math.max(m, o[0] * o[0] + o[1] * o[1]); }
+    amax.set(b, m * 1.05); return m * 1.05;
+  }
+  function samplePure(b, out) {
+    const am = angMax(b), o = [0, 0];
+    for (;;) {
+      const u = Math.random() * 2 - 1, a = Math.random() * TAU, s = Math.sqrt(1 - u * u), x = s * Math.cos(a), y = s * Math.sin(a);
+      b.f(x, y, u, 1, o);
+      if (Math.random() * am < o[0] * o[0] + o[1] * o[1]) { const r = gammaInt(2 * b.l + 3, b.n / 2); out[0] = x * r; out[1] = y * r; out[2] = u * r; return; }
+    }
+  }
+  const tfS = new Float64Array(4), pt = [0, 0, 0], ok = [0, 0], oo = [0, 0];
+  function sampleOne(t, out, o3) {
+    timeFactors(t, tfS);
+    for (;;) {
+      const k = Math.random() < 0.5 ? 0 : 1;
+      samplePure(state[k].b, pt);
+      const r = Math.hypot(pt[0], pt[1], pt[2]) + 1e-12; let q = 0;
+      for (const s of state) { s.b.f(pt[0], pt[1], pt[2], r, ok); q += s.c * s.c * (ok[0] * ok[0] + ok[1] * ok[1]); }
+      psiAt(tfS, pt[0], pt[1], pt[2], oo);
+      if (Math.random() * 2 * q <= oo[0] * oo[0] + oo[1] * oo[1]) { out[o3] = pt[0]; out[o3 + 1] = pt[1]; out[o3 + 2] = pt[2]; return; }
+    }
+  }
+  // cyclic phase colours of the pilot-wave atom: 0 cyan, π/2 violet, π amber, 3π/2 rose
+  const STOPS = [[0.37, 0.83, 1.0], [0.71, 0.61, 1.0], [1.0, 0.70, 0.28], [1.0, 0.48, 0.66]];
+  function phaseColor(ph, out, o) {
+    let u = (ph / (PI / 2)) % 4; if (u < 0) u += 4;
+    const i = Math.floor(u), f = u - i, a = STOPS[i], b = STOPS[(i + 1) % 4], s = f * f * (3 - 2 * f);
+    out[o] = a[0] + (b[0] - a[0]) * s; out[o + 1] = a[1] + (b[1] - a[1]) * s; out[o + 2] = a[2] + (b[2] - a[2]) * s;
+  }
+
+  // ----- the fountain stream -----
+  // Born at the core, particles rise inside the golden funnel, fast at the nozzle and slowing towards the top, so they
+  // gather at the crown. There they arc out on parabolas and land on the torus, then run down the outside with the weaves.
+  // Over the crown each is coloured by the phase of ψ where it stands and swirled by the azimuthal part of the guidance law.
+  const S = 21, YCR = 505, FLAT = 0.7, N = 8000;
+  const qs = y => { const q = Math.min(1, Math.max(0, (y - MR) / (515 - MR))); return (1.6 - Math.sqrt(Math.max(0, 2.56 - 2.4 * q))) / 1.2; };
+  const rhoT = u => (R0 + RM * Math.cos(u)) * (1 + 0.07 * Math.sin(u));
+  const stage_ = new Uint8Array(N), stream = new Uint8Array(N);
+  const y = new Float32Array(N), cr = new Float32Array(N), th = new Float32Array(N), ytop = new Float32Array(N);
+  const r0 = new Float32Array(N), y0 = new Float32Array(N), w = new Float32Array(N), ws = new Float32Array(N), uL = new Float32Array(N), hA = new Float32Array(N);
+  const u = new Float32Array(N), su = new Float32Array(N), rot0 = new Float32Array(N), thL = new Float32Array(N), tr = new Float32Array(N), vv = new Float32Array(N);
+  const cS = new Float32Array(N * 3), pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+  const YB = 75;
+  function born(i, anywhere) {
+    stage_[i] = 0; y[i] = anywhere ? YB + Math.random() * 440 : YB + Math.random() * 30;
+    cr[i] = 0.15 + 0.75 * Math.sqrt(Math.random()); th[i] = Math.random() * TAU; ytop[i] = 500 + Math.random() * 25;
+    stream[i] = Math.random() < 0.55 ? 0 : 1; tr[i] = 0.4 + Math.random() * 0.9; vv[i] = Math.random() * TAU;
+    ws[i] = 0.0032 + Math.random() * 0.003; su[i] = 0.006 + Math.random() * 0.005;
+  }
+  function launch(i, rNow) {
+    stage_[i] = 1; w[i] = 0; r0[i] = rNow; y0[i] = y[i];
+    uL[i] = PI / 2 - (0.2 + Math.random() * 0.55); hA[i] = 40 + Math.random() * 90;
+  }
+  for (let i = 0; i < N; i++) {           // start mid-flow so there is no opening burst
+    born(i, true);
+    const f = Math.random();
+    if (f < 0.35) { launch(i, gR(qs(y[i] = ytop[i])) * cr[i]); w[i] = Math.random(); }
+    else if (f < 0.6) { stage_[i] = 2; u[i] = PI / 2 - 0.3 - Math.random() * 2; thL[i] = th[i]; rot0[i] = 0; cS[i * 3] = 1; cS[i * 3 + 1] = 0.8; cS[i * 3 + 2] = 0.5; }
+  }
+  // when the opening pan comes to rest, the stream swells gently in brightness and settles back; the flow itself never changes
+  let swell = -1;
+  burstFountain = () => { swell = 0; };
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const p1 = new THREE.Points(g, ptsMat({ size: 6, vertexColors: true, opacity: 0.9 })); p1.frustumCulled = false; scene.add(p1);
+  const p2 = new THREE.Points(g, ptsMat({ size: 20, vertexColors: true, opacity: 0.22 })); p2.frustumCulled = false; scene.add(p2);
+
+  const tf = new Float64Array(4), vB = [0, 0, 0], psi = [0, 0], pc = new Float32Array(3);
+  const STREAM = [ORANGE, BLUE];
+  let simT = 0;
+  flows.push(k => {
+    const dt = 0.32 * k;
+    timeFactors(simT, tf);
+    const rotG = goldGroup.rotation.y, rotB = blueGroup.rotation.y;
+    for (let i = 0; i < N; i++) {
+      const o = i * 3;
+      let X, Y, Z, rr;
+      if (stage_[i] === 0) {
+        // rising inside the funnel: fast at the core, slowing as it nears the crown, turning with the golden vortex
+        const h = Math.min(1, (y[i] - YB) / (ytop[i] - YB));
+        y[i] += (0.35 + 4.2 * Math.pow(1 - h, 1.6)) * k;
+        th[i] += (0.004 + 0.03 * (1 - h)) * k;
+        rr = gR(qs(y[i])) * cr[i];
+        X = rr * Math.cos(th[i]); Y = y[i]; Z = rr * Math.sin(th[i]);
+        // gold below, taking on the phase colour of ψ as it nears the crown
+        psiAt(tf, X / S, Z / S, (Y - YCR) / (S * FLAT), psi); phaseColor(Math.atan2(psi[1], psi[0]), pc, 0);
+        const m = sstep(0.55, 1, h), br = 0.55 + 0.45 * h;
+        col[o] = (GOLD.r + (pc[0] - GOLD.r) * m) * br; col[o + 1] = (GOLD.g + (pc[1] - GOLD.g) * m) * br; col[o + 2] = (GOLD.b + (pc[2] - GOLD.b) * m) * br;
+        if (y[i] >= ytop[i]) launch(i, rr);
+      } else if (stage_[i] === 1) {
+        // the spray: a parabola from the crown to the torus, swirled by the pilot wave
+        w[i] += ws[i] * k;
+        const t = Math.min(1, w[i]), rL = rhoT(uL[i]), yL = YM + RYS * Math.sin(uL[i]);
+        const rM = r0[i] + (rL - r0[i]) * 0.45, yM = Math.max(y0[i], yL) + hA[i], a = 1 - t;
+        rr = a * a * r0[i] + 2 * a * t * rM + t * t * rL;
+        Y = a * a * y0[i] + 2 * a * t * yM + t * t * yL;
+        const hx = rr * Math.cos(th[i]) / S, hy = rr * Math.sin(th[i]) / S, hz = (Y - YCR) / (S * FLAT);
+        velocity(tf, hx, hy, hz, vB);
+        const r2 = hx * hx + hy * hy + 1e-6;
+        th[i] += ((hx * vB[1] - hy * vB[0]) / r2) * dt * (1 - t) + 0.004 * k;
+        X = rr * Math.cos(th[i]); Z = rr * Math.sin(th[i]);
+        psiAt(tf, hx, hy, hz, psi); phaseColor(Math.atan2(psi[1], psi[0]), col, o);
+        const br = 1.4 - 0.4 * t; col[o] *= br; col[o + 1] *= br; col[o + 2] *= br;
+        if (w[i] >= 1) {
+          stage_[i] = 2; u[i] = uL[i]; thL[i] = th[i]; rot0[i] = stream[i] ? rotB : rotG;
+          cS[o] = col[o]; cS[o + 1] = col[o + 1]; cS[o + 2] = col[o + 2];
+        }
+      } else {
+        // down the outside, merging into the weave it joins and turning with it
+        u[i] -= su[i] * k; vv[i] += 0.012 * k;
+        const d = uL[i] - u[i], s = stream[i];
+        const tt = s ? thL[i] - d - (rotB - rot0[i]) : thL[i] + d - (rotG - rot0[i]);
+        const T = torusP(u[i], tt), rad = tr[i] * 4.5 * sstep(0, 0.5, d), cv = rad * Math.cos(vv[i]);
+        X = T.x + cv * Math.cos(tt); Y = T.y + rad * Math.sin(vv[i]); Z = T.z + cv * Math.sin(tt);
+        const m = sstep(0, 0.35, d), fade = 1 - sstep(0.6, -0.5, u[i]), C = STREAM[s];
+        col[o] = (cS[o] + (C.r - cS[o]) * m) * fade; col[o + 1] = (cS[o + 1] + (C.g - cS[o + 1]) * m) * fade; col[o + 2] = (cS[o + 2] + (C.b - cS[o + 2]) * m) * fade;
+        if (u[i] <= -0.5) born(i, false);
+      }
+      pos[o] = X; pos[o + 1] = Y; pos[o + 2] = Z;
+    }
+    if (swell >= 0) {
+      const f = 1 + 0.35 * Math.sin(PI * swell);
+      for (let j = 0; j < N * 3; j++) col[j] *= f;
+      swell += 0.009 * k; if (swell >= 1) swell = -1;
+    }
+    simT += dt;
+    g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true;
+  });
+}
+
+// ---------- figure-eights tumbling from meta-consciousness ----------
+// As in the Meta-Consciousness Field: a lemniscate of particles, x = h cos t, y = h sin t cos t, each particle on a
+// random start, speed (0.008–0.016) and tube radius (0.4–1.3 × TUBE_R), swirling round the curve. The crossing sits at the
+// core; the lobes reach out on a horizontal plane to the torus. Each tumbles about its long axis at a golden-ratio rate.
+// Eight of them, every π/8 round the axis, tumbling at alternating golden-ratio rates.
+{
+  const LEMNI = [0, 1, 2, 3, 4, 5, 6, 7].map(k => ({ az: k * PI / 8, rate: (k % 2 ? -1 : 1) * Math.pow(PHI, -(k % 4)) }));
+  const HALF = R0 + RM - 6, TUBE_R = 4, PER = 2400, FLIP = 0.02484;
+  const qPlane = new THREE.Quaternion().setFromEuler(new THREE.Euler(PI / 2, 0, 0)), axisX = new THREE.Vector3(1, 0, 0), up = new THREE.Vector3(0, 1, 0);
+  const v = new THREE.Vector3();
+  LEMNI.forEach((L, f) => {
+    const tA = new Float32Array(PER), vA = new Float32Array(PER), sA = new Float32Array(PER), rA = new Float32Array(PER);
+    for (let i = 0; i < PER; i++) { tA[i] = Math.random() * TAU; vA[i] = Math.random() * TAU; sA[i] = 0.008 + Math.random() * 0.008; rA[i] = 0.4 + Math.random() * 0.9; }
+    const pos = new Float32Array(PER * 3), g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(g, ptsMat({ size: 2.6, color: new THREE.Color(0xffe2a6), opacity: 0.4 })); pts.frustumCulled = false; scene.add(pts);
+    const orientQ = new THREE.Quaternion().setFromAxisAngle(up, L.az), flipQ = new THREE.Quaternion(), q = new THREE.Quaternion();
+    let ang = f * 0.41;
+    flows.push(k => {
+      ang += L.rate * FLIP * k;
+      flipQ.setFromAxisAngle(axisX, ang);
+      q.copy(orientQ).multiply(qPlane).multiply(flipQ);
+      for (let i = 0; i < PER; i++) {
+        tA[i] += sA[i] * k; vA[i] += 0.012 * k;
+        const t = tA[i], ct = Math.cos(t), st = Math.sin(t);
+        let tx = -st, ty = Math.cos(2 * t); const tm = Math.hypot(tx, ty) || 1e-6; tx /= tm; ty /= tm;
+        const cv = Math.cos(vA[i]), sv = Math.sin(vA[i]), r = rA[i] * TUBE_R;
+        v.set(HALF * ct + r * cv * -ty, HALF * st * ct + r * cv * tx, r * sv).applyQuaternion(q);
+        pos[i * 3] = v.x; pos[i * 3 + 1] = v.y; pos[i * 3 + 2] = v.z;
+      }
+      g.attributes.position.needsUpdate = true;
+    });
+  });
+}
+
+// ---------- labels ----------
+const labels = [];
+function label(text, at, color, width, op) {
+  const c = document.createElement('canvas'), ctx = c.getContext('2d'), S = 96;
+  const font = 'italic ' + S + 'px "Instrument Serif", "Times New Roman", serif';
+  ctx.font = font; c.width = Math.ceil(ctx.measureText(text).width + S); c.height = Math.ceil(S * 1.4);
+  const draw = () => {
+    ctx.clearRect(0, 0, c.width, c.height); ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = S * 0.16; ctx.strokeStyle = 'rgba(4,6,13,0.85)'; ctx.strokeText(text, c.width / 2, c.height / 2);
+    ctx.fillStyle = color; ctx.fillText(text, c.width / 2, c.height / 2);
+  };
+  draw();
+  const t = new THREE.CanvasTexture(c);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { ctx.font = font; draw(); t.needsUpdate = true; });
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, opacity: op || 0.95, depthTest: false, depthWrite: false }));
+  const h = width * c.height / c.width; s.scale.set(width, h, 1); s.position.copy(at); scene.add(s);
+  s.userData.op = op || 0.95; labels.push(s);
+}
+label('Reality', new THREE.Vector3(0, 610, 0), '#9fe3ff', 150);
+label('Meta-consciousness', new THREE.Vector3(0, -CORE - 52, 0), '#ffd77a', 190);
+label('Chiasm', new THREE.Vector3(0, YC - 70, 0), '#eef0ff', 120);
+
+// ---------- motion ----------
+// Gold turns with its own winding, silver against it, blue against gold at 1/φ of its rate.
+const W = 0.0042;
+let paused = reduce, mul = 1;
+const speedEl = document.getElementById('speed'), pauseBtn = document.getElementById('pause');
+speedEl.addEventListener('input', () => { mul = Math.pow(2, parseFloat(speedEl.value)); });
+pauseBtn.textContent = paused ? 'Play' : 'Pause';
+pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.textContent = paused ? 'Play' : 'Pause'; });
+let first = true, hold = null, autoRot = true;
+// the opening: the camera starts inside meta-consciousness, rises up the funnel with the particles, turning with the spiral,
+// then pulls out and round to the side; when it comes to rest the stream swells softly
+let intro = reduce ? null : { t0: performance.now(), fired: false, th0: 0.6 };
+const easeIO = x => x < 0.5 ? 2 * x * x : 1 - ((-2 * x + 2) ** 2) / 2;
+function endIntro() {
+  if (!intro) return;
+  // hand the camera back to the orbit controls from wherever it is
+  const d = camera.position.clone().sub(LOOK), L = d.length() || 1;
+  cam.radius = Math.max(300, Math.min(4000, L)); cam.phi = Math.max(0.1, Math.min(PI - 0.1, Math.acos(d.y / L))); cam.theta = Math.atan2(d.z, d.x);
+  camera.up.set(0, 1, 0); updateCamera();
+  labels.forEach(s => { s.material.opacity = s.userData.op; });
+  if (!intro.fired && burstFountain) burstFountain();
+  intro = null;
+}
+function runIntro() {
+  const t = (performance.now() - intro.t0) / 1000, Rt = stage.clientWidth / stage.clientHeight < 0.8 ? 2100 : 1700;
+  const TA = 4.5, TB = 6, a0 = intro.th0, a1 = a0 + 1.6, aEnd = a0 + 2.4;
+  let P, T, U, show;
+  if (t < TA) {
+    // rising with the stream from the heart of the core to the crown, rolling with the spiral
+    const e = easeIO(t / TA), y = -10 + 480 * e, a = a0 + 1.6 * e, r = 6 + 14 * e;
+    P = V(r, a, y); T = V(60, a + 1.2, y + 260); U = new THREE.Vector3(Math.cos(a + PI), 0, Math.sin(a + PI));
+    show = 0;
+  } else {
+    // pulling out and round to the side
+    const e = easeIO(Math.min(1, (t - TA) / TB)), a = a1 + (aEnd - a1) * e;
+    const rEnd = Rt * Math.sin(1.42), yEnd = LOOK.y + Rt * Math.cos(1.42);
+    P = V(20 + (rEnd - 20) * e, a, 470 + (yEnd - 470) * e);
+    T = V(60, a1 + 1.2, 730).lerp(LOOK, e);
+    U = new THREE.Vector3(Math.cos(a1 + PI), 0, Math.sin(a1 + PI)).lerp(new THREE.Vector3(0, 1, 0), e).normalize();
+    show = sstep(0.55, 1, e);
+  }
+  camera.up.copy(U); camera.position.copy(P); camera.lookAt(T);
+  labels.forEach(s => { s.material.opacity = s.userData.op * show; });
+  if (t >= TA + TB) {
+    camera.up.set(0, 1, 0); cam.theta = aEnd; cam.phi = 1.42; cam.radius = Rt; updateCamera();
+    labels.forEach(s => { s.material.opacity = s.userData.op; });
+    if (!intro.fired && burstFountain) burstFountain();
+    intro = null;
+  }
+}
+const NAV = { zin: [0, 0, 0.985], zout: [0, 0, 1 / 0.985], left: [-0.02, 0, 1], right: [0.02, 0, 1], up: [0, -0.015, 1], down: [0, 0.015, 1] };
+function nudge(a, m) {
+  endIntro();
+  const s = NAV[a];
+  cam.theta += s[0] * m; cam.phi = Math.max(0.1, Math.min(PI - 0.1, cam.phi + s[1] * m));
+  cam.radius = Math.max(300, Math.min(4000, cam.radius * Math.pow(s[2], m))); updateCamera();
+}
+function resetView() { endIntro(); cam.radius = stage.clientWidth / stage.clientHeight < 0.8 ? 2100 : 1700; cam.theta = 0.6; cam.phi = 1.42; updateCamera(); }
+function animate() {
+  if (hold) nudge(hold, 1);
+  if (intro) runIntro();
+  const k = paused && !first ? 0 : mul * (paused ? 0.0001 : 1);
+  first = false;
+  goldGroup.rotation.y -= W * k;
+  silverGroup.rotation.y += W * k;
+  blueGroup.rotation.y += W * k;   // one current with the silver drain, against the gold
+  for (const f of flows) f(k);
+  if (!dragging && !paused && autoRot && !hold && !intro) { cam.theta += 0.0005 * mul; updateCamera(); }
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+
+// ---------- pointer controls ----------
+const el = renderer.domElement, pointers = new Map();
+let lastPinch = 0, dragging = false;
+el.addEventListener('pointerdown', e => { endIntro(); el.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY }); dragging = true; });
+el.addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return;
+  const prev = pointers.get(e.pointerId), dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1) {
+    cam.theta -= dx * 0.006; cam.phi = Math.max(0.1, Math.min(PI - 0.1, cam.phi - dy * 0.006)); updateCamera();
+  } else if (pointers.size === 2) {
+    const p = [...pointers.values()], d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    if (lastPinch > 0) { cam.radius = Math.max(300, Math.min(4000, cam.radius * lastPinch / d)); updateCamera(); }
+    lastPinch = d;
+  }
+});
+const up = e => { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinch = 0; if (!pointers.size) dragging = false; };
+el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('pointerleave', up);
+el.addEventListener('wheel', e => { e.preventDefault(); endIntro(); cam.radius = Math.max(300, Math.min(4000, cam.radius * Math.exp(e.deltaY * 0.0012))); updateCamera(); }, { passive: false });
+
+// on-screen view controls: tap to step, hold to keep turning or zooming
+document.querySelectorAll('#nav [data-a]').forEach(b => {
+  const a = b.dataset.a, stop = () => { hold = null; };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); nudge(a, 4); hold = a; try { b.setPointerCapture(e.pointerId); } catch (_) {} });
+  b.addEventListener('pointerup', stop); b.addEventListener('pointercancel', stop); b.addEventListener('lostpointercapture', stop);
+  b.addEventListener('click', e => { if (e.detail === 0) nudge(a, 8); });
+});
+document.getElementById('reset').addEventListener('click', resetView);
+el.addEventListener('dblclick', resetView);
+// the opening card (description and legend), closable and reopened from the Legend button
+const card = document.getElementById('card'), legendBtn = document.getElementById('legendBtn');
+const setCard = on => { card.hidden = !on; legendBtn.setAttribute('aria-pressed', String(on)); };
+document.getElementById('cardX').addEventListener('click', () => { setCard(false); legendBtn.focus(); });
+legendBtn.addEventListener('click', () => setCard(card.hidden));
+// the details popup
+const dlg = document.getElementById('dlg'), detailsBtn = document.getElementById('details'), dlgX = document.getElementById('dlgX');
+const openDlg = () => { dlg.hidden = false; dlgX.focus(); };
+const closeDlg = () => { dlg.hidden = true; detailsBtn.focus(); };
+detailsBtn.addEventListener('click', openDlg);
+dlgX.addEventListener('click', closeDlg);
+dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !dlg.hidden) { closeDlg(); return; }
+  if (!dlg.hidden) return;
+  if (e.target && (e.target.tagName === 'INPUT' || e.altKey || e.metaKey || e.ctrlKey)) return;
+  const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', '+': 'zin', '=': 'zin', '-': 'zout', '_': 'zout' };
+  const a = map[e.key]; if (!a) return;
+  e.preventDefault(); nudge(a, 6);
+});
+
+
+animate();
+}
+</script>
+<script>
+// visit logging: time on page and interaction, sent to the author's Apps Script sheet on leave
+(() => {
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwU6LV41rrbbRiBnw6jvKNZZhCvbJspd2CKLUIov1TqQsRmZVSRFAzLrkYXcvWQ9TY3/exec';
+  const start = Date.now();
+  let interacted = false;
+  const flag = () => { interacted = true; };
+  ['pointerdown', 'wheel', 'keydown', 'scroll', 'touchstart'].forEach(ev => addEventListener(ev, flag, { once: true, passive: true }));
+  let sent = false;
+  const send = () => {
+    if (sent) return;
+    sent = true;
+    const body = JSON.stringify({ page: '/reality-fountain', ms: Date.now() - start, interacted, ref: document.referrer || '', ts: new Date().toISOString(), screen: screen.width + 'x' + screen.height });
+    try {
+      const queued = navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+      if (!queued) fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {});
+    } catch (e) {}
+  };
+  addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') send(); });
+  addEventListener('pagehide', send);
+})();
+</script>
+
+</body></html>
